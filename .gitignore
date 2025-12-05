@@ -1,0 +1,23 @@
+# Compiled files
+*.o
+*.out
+
+# Executables
+demo
+test_message
+test_cache
+benchmark
+
+# Message store (generated data)
+message_store/
+
+# Tar archives
+*.tar
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+

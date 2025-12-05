@@ -1,0 +1,102 @@
+==========================================
+CS5600 Practicum 1 - Results Summary
+Author: Yufei Wu
+==========================================
+
+PART 1: CACHING IMPLEMENTATION
+-------------------------------
+✓ Fixed-size messages: 512 bytes
+✓ Cache size: 16 messages
+✓ Configurable via config.h
+✓ Cache stores messages in memory
+✓ Write-through policy: writes to both cache and disk
+✓ Read strategy: cache first, then disk on miss
+✓ Index structure for fast lookups
+
+PART 2: PAGE REPLACEMENT ALGORITHMS
+------------------------------------
+✓ RANDOM replacement implemented
+  - Randomly selects victim when cache is full
+  
+✓ LIFO replacement implemented
+  - Evicts most recently inserted message
+  - Tracks insertion order
+
+PART 3: TESTING RESULTS
+------------------------
+Test 1 - Basic Cache Functionality:
+  ✓ 5/5 cache hits (100% hit ratio)
+  
+Test 2 - Cache Overflow:
+  ✓ 15/21 cache hits (71.43% hit ratio)
+  ✓ Replacement triggered successfully
+  
+Test 3 - Policy Comparison:
+  ✓ RANDOM: 18.75% hit ratio (32 accesses)
+  ✓ LIFO: 46.88% hit ratio (32 accesses)
+  
+Test 4 - Repeated Access:
+  ✓ 15/15 cache hits (100% hit ratio)
+
+PART 4: PERFORMANCE METRICS (1000 Random Accesses)
+---------------------------------------------------
+Test Configuration:
+  - Total messages: 100
+  - Cache size: 16 (16% of total)
+  - Access pattern: Random
+  - Number of accesses: 1000
+
+RANDOM Replacement Results:
+  Cache hits per 1000:    178
+  Cache misses per 1000:  822
+  Hit ratio:              17.80%
+
+LIFO Replacement Results:
+  Cache hits per 1000:    166
+  Cache misses per 1000:  834
+  Hit ratio:              16.60%
+
+Analysis:
+  - Both algorithms perform similarly with random access
+  - Hit ratio ~16-18% aligns with cache/total ratio (16%)
+  - RANDOM slightly outperformed LIFO in this test
+  - Performance would differ with sequential access patterns
+
+PART 5: CODE QUALITY
+---------------------
+✓ Well-organized modular design
+✓ Clear separation of concerns (cache, message, integration)
+✓ Comprehensive comments explaining design decisions
+✓ No compiler warnings
+✓ Memory properly managed (verified with tests)
+✓ Error handling for all file operations
+✓ Configurable parameters
+
+FILES SUBMITTED
+---------------
+Core Implementation:
+  - config.h
+  - cache.h, cache.c
+  - message.h, message.c
+  - message_cache.h, message_cache.c
+
+Test Programs:
+  - demo.c (original demo)
+  - test_message.c (original tests)
+  - test_cache.c (cache tests)
+  - benchmark.c (performance evaluation)
+
+Documentation:
+  - README.md
+  - Makefile
+  - RESULTS.txt (this file)
+
+HOW TO RUN
+----------
+1. Build: make all
+2. Test cache: make test-cache
+3. Run benchmark: make run-benchmark
+4. Clean: make clean
+5. Submit: make submit
+
+==========================================

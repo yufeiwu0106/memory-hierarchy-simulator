@@ -1,0 +1,42 @@
+Practicum 1 - Usage Guide
+Author: Yufei Wu
+=================================
+
+QUICK START
+-----------
+make all            # Build all programs
+make test-cache     # Run cache tests
+make run-benchmark  # Run performance benchmark
+make clean          # Clean up
+
+PROGRAMS
+--------
+demo           - Original demonstration (no cache)
+test_message   - Original tests (no cache)
+test_cache     - Cache functionality tests
+benchmark      - Performance evaluation (1000 accesses)
+
+KEY FILES
+---------
+config.h       - System configuration (cache size, message size)
+cache.h/c      - Cache implementation
+README.md      - Project documentation
+RESULTS.txt    - Test results summary
+
+TESTING RESULTS
+---------------
+Cache Tests:
+  Basic functionality: 100% hit ratio (5/5)
+  Cache overflow: 71.43% hit ratio (15/21)
+  Repeated access: 100% hit ratio (15/15)
+
+Benchmark (1000 random accesses):
+  RANDOM: 17.80% hit ratio (178 hits, 822 misses)
+  LIFO:   16.60% hit ratio (166 hits, 834 misses)
+
+SUBMISSION
+----------
+File: WuY.CS5600.Practicum1.tar
+Contents: 7 source files, 4 headers, Makefile, README.md, RESULTS.txt
+
+Verify: tar -tvf WuY.CS5600.Practicum1.tar
